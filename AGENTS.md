@@ -1,0 +1,22 @@
+# Agent & Developer Guidelines
+
+- **Project Goal:** Maintain and enhance the Lahore Smog Intelligence platform: a defensible PM2.5 forecasting engine paired with an evidence-grounded advisory assistant for Lahore, Pakistan.
+- **Data Integrity:**
+  - Preserve raw sensor inputs (`sensors/`), weather history (`weather/`), and test holdout inputs (`holdout/`).
+  - Sensor Batch-1 (odd stations S01..S15) records PM2.5 in UTC; Batch-2 (even stations S02..S14) records AQI in PKT (UTC+5).
+  - AQI inversion uses the legacy US EPA 2012 piecewise inverse standard in `scripts/aqi_to_pm25_legacy.py`.
+  - Sentinels (`-999`) and sensor freezes must be handled causally without data leakage.
+- **Forecasting Model:**
+  - Hazardous air quality threshold is defined as predicted PM2.5 $\ge 165\ \mu\text{g/m}^3$.
+  - The champion ensemble is a 50/50 blend of Ridge Regression ($\alpha=100$) and LightGBM Quantile Regressor ($q=0.60$).
+  - Pure standard-library serving is provided in `forecast.py` (`forecast(location, target_date)`).
+- **Advisory Assistant (RAG):**
+  - Grounded strictly in official regulatory and health directives in `docs/`.
+  - Enforce explicit document supersession (newer policy overrides older policy).
+  - Multilingual support for English and Roman Urdu inquiries.
+  - Refuse out-of-scope locations or dates without hallucination.
+  - Defend against prompt-injection and adversarial inputs.
+- **Code Standards & Architecture:**
+  - Keep code modular, tested, explainable, and reproducible.
+  - The unified web application lives in `frontend/` (`frontend/app.py`, `frontend/index.html`, `frontend/app.css`, `frontend/app.js`).
+  - Run test suite with: `python3 -m unittest discover rag/tests`.

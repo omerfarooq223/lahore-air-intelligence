@@ -1,0 +1,63 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dylib
+
+# Virtual environments
+.venv/
+.venv*/
+**/.venv/
+**/.venv*/
+venv/
+**/venv/
+env/
+**/env/
+
+# Environment files and secrets
+.env
+.env.*
+*.env
+!.env.example
+*.key
+*.pem
+*.secret
+credentials.json
+
+# Operating System files
+.DS_Store
+**/.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large model caches and HuggingFace caches
+model_cache/
+**/model_cache/
+.cache/
+**/.cache/
+huggingface/
+**/.huggingface/
+
+# Test caches and temporary artifacts
+.pytest_cache/
+**/.pytest_cache/
+
+# Ensure essential forecast and application artifacts are tracked
+!models/
+!models/predictions.csv
+!models/prediction_manifest.json
+!forecast.py
+!requirements.txt
+!holdout/
+!sensors/
+!weather/
+!docs/
+!scripts/
+!frontend/
+!rag/
