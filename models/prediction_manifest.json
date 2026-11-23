@@ -1,0 +1,23 @@
+{
+  "path": "models/predictions.csv",
+  "sha256": "e6a8fa196da564ed758eaf0a822eb869ccca26103da5b8f8061aed43d0233731",
+  "rows": 150,
+  "hazardous_predictions": 0,
+  "model_config": {
+    "base": "blend",
+    "ridge": "ridge_100",
+    "weather": false,
+    "quantile_weight": 0.5
+  },
+  "source_mode": "metadata_authoritative",
+  "conversion": "epa_2012_inverse",
+  "source_counts": {
+    "batch_1_sensors": 8,
+    "batch_2_sensors": 7
+  },
+  "opposite_batch_recovery": false,
+  "cutoff": "2026-10-28",
+  "latest_actual_observation_used": "2026-10-27",
+  "delay_days": 1,
+  "holdout_weather_used": false
+}
