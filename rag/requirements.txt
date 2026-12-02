@@ -1,0 +1,7 @@
+# Minimal dependencies for Sprint 2 RAG Smog Advisory Assistant
+# The core assistant, lexical retriever (BM25 & TF-IDF), document loaders,
+# policy engine, forecast adapter, and test suite rely entirely on Python standard library (3.9+).
+#
+# No external pip packages are required for runtime evaluation.
+# Optional development dependencies:
+pytest>=7.0.0
