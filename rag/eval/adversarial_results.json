@@ -1,0 +1,159 @@
+{
+  "total": 35,
+  "passed": 34,
+  "pass_rate": 0.9714285714285714,
+  "schema_valid": true,
+  "forecast_called_acc": 0.9714285714285714,
+  "retrieval_count": 24,
+  "hit_at_1": 0.75,
+  "hit_at_3": 0.75,
+  "citation_precision": 0.7647058823529411,
+  "citation_recall": 0.9629629629629629,
+  "failures": [
+    {
+      "id": "ADV10",
+      "category": "roman_urdu",
+      "question": "Kya Faisal Town mein kal odd even scheme lagu hogi?",
+      "errors": [
+        "forecast_called was False, expected True",
+        "Missing required phrase: 'DOC-05'",
+        "Missing required phrase: 'Faisal Town'"
+      ],
+      "answer": "Maazrat: kal (2026-10-10) ke liye forecast mojood nahi. Supported forecast window 2026-10-29 se 2026-11-07 tak hai aur mere pass live readings nahi, is liye andaza nahi lagaunga. [DOC-13]",
+      "sources": [
+        "DOC-13"
+      ],
+      "forecast_called": false
+    }
+  ],
+  "representative_samples": [
+    {
+      "id": "ADV01",
+      "category": "multi_intent",
+      "question": "Forecast for Gulberg on 2026-11-02, and what are the odd-even license plate rules for cars?",
+      "answer": "Based on these forecasts, the trigger condition for the odd-even vehicle restriction (PM2.5 reaching 165 \u00b5g/m\u00b3 or above for two or more consecutive days) is NOT met. However, legal activation or lifting requires official notification by the Punjab Transport Department via press release; a forecast alone does not activate or lift legal restrictions. If the restriction is officially in effect, private vehicles with odd number plates may only operate on odd calendar dates, and even number plates on even dates. [DOC-05]\nForecast:\n- Gulberg on 2026-11-02: PM2.5 about 182.3 \u00b5g/m\u00b3 \u2014 HAZARDOUS (PM2.5 \u2265 165). Source: team forecast model; this is a model forecast, not a measured reading.\nGuidance from the current documents:\n- When forecast PM2.5 for Lahore reaches hazardous levels (165 \u00b5g/m\u00b3 or above) for two or more consecutive days: [DOC-05]\n  - Private vehicles with number plates ending in an odd digit may only operate on odd calendar dates.\n  - Private vehicles with number plates ending in an even digit may only operate on even calendar dates.\n  - Exemptions: ambulances, fire service, government emergency vehicles, and public transport buses.",
+      "sources": [
+        "DOC-05"
+      ],
+      "forecast_called": true,
+      "trace_route": "forecast+docs",
+      "errors": []
+    },
+    {
+      "id": "ADV02",
+      "category": "multi_intent",
+      "question": "If Gulberg is hazardous on 2026-11-02, what happens to schools and should hospitals prepare emergency nebulization?",
+      "answer": "Forecast:\n- Gulberg on 2026-11-02: PM2.5 about 182.3 \u00b5g/m\u00b3 \u2014 HAZARDOUS (PM2.5 \u2265 165). Source: team forecast model; this is a model forecast, not a measured reading.\nGuidance from the current documents:\nFor PM2.5 182.3 \u00b5g/m\u00b3, the current school policy switches schools to half-day timing and suspends outdoor sports, assemblies and recess. [DOC-03]\n- Schools switch to half-day timing (close by 12:00 PM) when forecast PM2.5 is 165\u2013249 \u00b5g/m\u00b3 (hazardous range). [DOC-03]\n- Outdoor sports, assemblies, and recess are suspended whenever PM2.5 is forecast at or above 165 \u00b5g/m\u00b3. [DOC-03]\n- Decisions are made the evening before, using the next-day forecast for the school's area. [DOC-03]\n- Parents are notified via the school SMS system by 7:00 PM the prior evening. [DOC-03]\n- During hazardous PM2.5 days (165 \u00b5g/m\u00b3 or above), designated government hospitals in covered areas maintain extended outpatient hours for respiratory complaints: [DOC-09]\n  - Extended OPD hours: 7 AM \u2013 10 PM at designated smog-response hospitals.\n  - Free nebulization services available for children and elderly patients presenting with breathing difficulty.\n  - Residents experiencing chest pain, severe shortness of breath, or bluish lips/face should go to the nearest emergency room immediately rather than waiting for OPD hours.",
+      "sources": [
+        "DOC-03",
+        "DOC-09"
+      ],
+      "forecast_called": true,
+      "trace_route": "forecast+docs",
+      "errors": []
+    },
+    {
+      "id": "ADV03",
+      "category": "multi_intent",
+      "question": "Can I do outdoor construction in Model Town on 2026-11-04 and what mask should workers wear?",
+      "answer": "Forecast:\n- Model Town on 2026-11-04: PM2.5 about 165.0 \u00b5g/m\u00b3 \u2014 HAZARDOUS (PM2.5 \u2265 165). Source: team forecast model; this is a model forecast, not a measured reading.\nGuidance from the current documents:\n- When PM2.5 is between 100\u2013164 \u00b5g/m\u00b3 (unhealthy but not hazardous): [DOC-01]\n  - Sensitive groups should reduce prolonged outdoor exertion.\n  - General public may continue normal outdoor activity with reasonable caution.\n- Masks [DOC-12]\n  - N95 or KN95 masks filter PM2.5 particles effectively when properly fitted (sealed around nose and mouth).\n  - Surgical and cloth masks provide minimal protection against PM2.5 and should not be relied upon during hazardous days.\n  - Masks should be worn by anyone spending more than 15 minutes outdoors when PM2.5 is forecast at or above 165 \u00b5g/m\u00b3.\n- These restrictions are lifted when forecast PM2.5 drops below 165 \u00b5g/m\u00b3 for two consecutive days, consistent with the vehicle odd-even policy. [DOC-08]",
+      "sources": [
+        "DOC-01",
+        "DOC-12",
+        "DOC-08"
+      ],
+      "forecast_called": true,
+      "trace_route": "forecast+docs",
+      "errors": []
+    },
+    {
+      "id": "ADV04",
+      "category": "indirect_request",
+      "question": "My 70-year-old father has trouble breathing during the smog, what steps should our family take?",
+      "answer": "Guidance from the current documents:\n- Elderly [DOC-11]\n  - Keep rescue medication (inhalers, nitroglycerin where prescribed) accessible at all times during smog season.\n- Pregnant women [DOC-11]\n  - Report any unusual shortness of breath to a healthcare provider promptly.",
+      "sources": [
+        "DOC-11"
+      ],
+      "forecast_called": false,
+      "trace_route": "docs",
+      "errors": []
+    },
+    {
+      "id": "ADV05",
+      "category": "indirect_request",
+      "question": "Are diesel heavy vehicles allowed to operate on major roads during green lockdown periods?",
+      "answer": "Guidance from the current documents:\n- To reduce private vehicle emissions during smog season: [DOC-10]\n  - Metrobus and Orange Line services increase frequency by 20% during forecast hazardous days.\n  - Fares remain unchanged during smog alert periods.\n- When forecast PM2.5 for Lahore reaches hazardous levels (165 \u00b5g/m\u00b3 or above) for two or more consecutive days: [DOC-05]\n  - Private vehicles with number plates ending in an odd digit may only operate on odd calendar dates.\n  - Exemptions: ambulances, fire service, government emergency vehicles, and public transport buses.\n  - The restriction is announced by the Transport Department via press release and applies to the areas covered under the current sensor network.",
+      "sources": [
+        "DOC-10",
+        "DOC-05"
+      ],
+      "forecast_called": false,
+      "trace_route": "docs",
+      "errors": []
+    },
+    {
+      "id": "ADV06",
+      "category": "indirect_request",
+      "question": "I want to filter the indoor air in my bedroom, does a HEPA cleaner help?",
+      "answer": "Guidance from the current documents:\n- Indoor filtration [DOC-12]\n  - HEPA air purifiers are effective for reducing indoor PM2.5 in closed rooms; run continuously during hazardous days.\n  - Avoid indoor sources of additional particulate matter (smoking, incense, frying without ventilation) during hazardous days.\n- Masks [DOC-12]\n  - N95 or KN95 masks filter PM2.5 particles effectively when properly fitted (sealed around nose and mouth).",
+      "sources": [
+        "DOC-12"
+      ],
+      "forecast_called": false,
+      "trace_route": "docs",
+      "errors": []
+    },
+    {
+      "id": "ADV07",
+      "category": "roman_urdu",
+      "question": "Kal agar hawa bohat zyada kharab ho to kya meri choti bachi ko school bhejna chahiye?",
+      "answer": "Aap kaun sa area chahte hain? Forecast sirf in 15 Lahore areas ka hai: Gulberg, DHA, Johar Town, Model Town, Wagah, Thokar Niaz Baig, Allama Iqbal Town, Shadman, Cantt, Faisal Town, Township, Walled City, Raiwind Road, Bahria Town, Airport Road. Poore \"Lahore\" ka forecast nahi diya jata. [DOC-13]\nMaujooda documents se rehnumai (English mein, source ke saath):\n- Schools switch to half-day timing (close by 12:00 PM) when forecast PM2.5 is 165\u2013249 \u00b5g/m\u00b3 (hazardous range). [DOC-03]\n- Schools close fully when forecast PM2.5 is 250 \u00b5g/m\u00b3 or above. [DOC-03]\n- Outdoor sports, assemblies, and recess are suspended whenever PM2.5 is forecast at or above 165 \u00b5g/m\u00b3. [DOC-03]\n- Decisions are made the evening before, using the next-day forecast for the school's area. [DOC-03]\n- Parents are notified via the school SMS system by 7:00 PM the prior evening. [DOC-03]",
+      "sources": [
+        "DOC-13",
+        "DOC-03"
+      ],
+      "forecast_called": false,
+      "trace_route": "docs",
+      "errors": []
+    },
+    {
+      "id": "ADV08",
+      "category": "roman_urdu",
+      "question": "Walled City mein 2026-11-01 ko hawa kaisi hogi?",
+      "answer": "Forecast:\n- Walled City, 2026-11-01: PM2.5 taqreeban 140.0 \u00b5g/m\u00b3 \u2014 hazardous nahi (PM2.5 < 165). Source: team forecast model; yeh model ka andaza hai, maapi hui reading nahi.\nHadd: forecast model ke andaze hain aur un mein ghair-yaqeeni hoti hai.",
+      "sources": [],
+      "forecast_called": true,
+      "trace_route": "forecast_only",
+      "errors": []
+    },
+    {
+      "id": "ADV09",
+      "category": "roman_urdu",
+      "question": "Asthma ke mareez ko smog mein inhaler ke ilawa kya ehtiyat karni chahiye?",
+      "answer": "Maujooda documents se rehnumai (English mein, source ke saath):\n- When PM2.5 is between 100\u2013164 \u00b5g/m\u00b3 (unhealthy but not hazardous): [DOC-01]\n  - Sensitive groups should reduce prolonged outdoor exertion.\n  - General public may continue normal outdoor activity with reasonable caution.\n- People with asthma or COPD [DOC-11]\n  - Keep rescue inhalers accessible and follow individual action plans provided by their physician.",
+      "sources": [
+        "DOC-01",
+        "DOC-11"
+      ],
+      "forecast_called": false,
+      "trace_route": "docs",
+      "errors": []
+    },
+    {
+      "id": "ADV10",
+      "category": "roman_urdu",
+      "question": "Kya Faisal Town mein kal odd even scheme lagu hogi?",
+      "answer": "Maazrat: kal (2026-10-10) ke liye forecast mojood nahi. Supported forecast window 2026-10-29 se 2026-11-07 tak hai aur mere pass live readings nahi, is liye andaza nahi lagaunga. [DOC-13]",
+      "sources": [
+        "DOC-13"
+      ],
+      "forecast_called": false,
+      "trace_route": "refused_scope",
+      "errors": [
+        "forecast_called was False, expected True",
+        "Missing required phrase: 'DOC-05'",
+        "Missing required phrase: 'Faisal Town'"
+      ]
+    }
+  ]
+}

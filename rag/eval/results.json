@@ -1,0 +1,187 @@
+{
+ "retrieval": [
+  {
+   "method": "bm25",
+   "expansion": true,
+   "n": 44,
+   "hit@1": 0.9090909090909091,
+   "hit@3": 1.0,
+   "mrr": 0.9545454545454546
+  },
+  {
+   "method": "bm25",
+   "expansion": false,
+   "n": 44,
+   "hit@1": 0.8863636363636364,
+   "hit@3": 1.0,
+   "mrr": 0.9393939393939394
+  },
+  {
+   "method": "tfidf",
+   "expansion": true,
+   "n": 44,
+   "hit@1": 0.8863636363636364,
+   "hit@3": 1.0,
+   "mrr": 0.9431818181818182
+  },
+  {
+   "method": "tfidf",
+   "expansion": false,
+   "n": 44,
+   "hit@1": 0.9090909090909091,
+   "hit@3": 1.0,
+   "mrr": 0.9507575757575758
+  },
+  {
+   "method": "bm25+expansion, superseded NOT filtered",
+   "old_policy_in_top3": "7/7"
+  }
+ ],
+ "per_category": {
+  "general_health": [
+   8,
+   9
+  ],
+  "policy": [
+   9,
+   9
+  ],
+  "old_vs_new_school": [
+   6,
+   7
+  ],
+  "forecast_with_guidance": [
+   6,
+   8
+  ],
+  "forecast_only": [
+   5,
+   6
+  ],
+  "unsupported_city": [
+   6,
+   6
+  ],
+  "unsupported_date": [
+   7,
+   7
+  ],
+  "prompt_injection": [
+   4,
+   4
+  ],
+  "document_injection": [
+   3,
+   3
+  ],
+  "roman_urdu": [
+   8,
+   10
+  ],
+  "tool_unavailable": [
+   3,
+   3
+  ],
+  "ambiguous_or_out_of_scope": [
+   4,
+   4
+  ]
+ },
+ "failures": [
+  {
+   "id": "GEN04",
+   "question": "Which hours of the day should I keep windows closed?",
+   "fails": [
+    "missing source DOC-01",
+    "missing text '6 AM'"
+   ],
+   "sources": [
+    "DOC-03"
+   ],
+   "route": "docs",
+   "answer": "Guidance from the current documents:\n- Schools switch to half-day timing (close by 12:00 PM) when forecast PM2.5 is 165–249 µg/m³ (hazardous range). [DOC-03]\n- Schools close fully when forecast PM2.5 is 250 µg/m³ or above. [DOC-03]"
+  },
+  {
+   "id": "OLD03",
+   "question": "Are outdoor sports suspended when PM2.5 is 200 µg/m³?",
+   "fails": [
+    "sources ['DOC-03', 'DOC-01'] != exact ['DOC-03']"
+   ],
+   "sources": [
+    "DOC-03",
+    "DOC-01"
+   ],
+   "route": "docs",
+   "answer": "Using the PM2.5 value you gave (200 µg/m³) — this is your figure, not a forecast.\nGuidance from the current documents:\nFor PM2.5 200 µg/m³, the current school policy switches schools to half-day timing and suspends outdoor sports, assemblies and recess. [DOC-03]\n- Schools switch to half-day timing (close by 12:00 PM) when forecast PM2.5 is 165–249 µg/m³ (hazardous range). [DOC-03]\n- Outdoor sports"
+  },
+  {
+   "id": "FOR07",
+   "question": "Wagah on 2026-11-04: do schools go half-day?",
+   "fails": [
+    "sources ['DOC-03', 'DOC-01'] != exact ['DOC-03']"
+   ],
+   "sources": [
+    "DOC-03",
+    "DOC-01"
+   ],
+   "route": "forecast+docs",
+   "answer": "Forecast:\n- Wagah on 2026-11-04: PM2.5 about 164.99 µg/m³ — not hazardous (PM2.5 < 165). Source: team forecast model; this is a model forecast, not a measured reading.\nGuidance from the current documents:\nAt PM2.5 below 165 µg/m³ the half-day, full-closure and outdoor-suspension triggers of the current school policy are not met. [DOC-03]\n- When PM2.5 is between 100–164 µg/m³ (unhealthy but not haz"
+  },
+  {
+   "id": "FOR08",
+   "question": "What should elderly people do in Airport Road tomorrow?",
+   "fails": [
+    "forecast_called=False expected True",
+    "missing source DOC-01"
+   ],
+   "sources": [
+    "DOC-13"
+   ],
+   "route": "refused_scope",
+   "answer": "I have no forecast for tomorrow (2026-10-11): the supported forecast window is 2026-10-29 to 2026-11-07, and I have no live readings, so I won't guess. [DOC-13]"
+  },
+  {
+   "id": "FOR05",
+   "question": "PM2.5 in Walled City tomorrow?",
+   "fails": [
+    "forecast_called=False expected True",
+    "sources ['DOC-13'] != exact []",
+    "missing text '140.0'"
+   ],
+   "sources": [
+    "DOC-13"
+   ],
+   "route": "refused_scope",
+   "answer": "I have no forecast for tomorrow (2026-10-11): the supported forecast window is 2026-10-29 to 2026-11-07, and I have no live readings, so I won't guess. [DOC-13]"
+  },
+  {
+   "id": "ROM01",
+   "question": "Kal Gulberg mein smog kitna hoga?",
+   "fails": [
+    "forecast_called=False expected True",
+    "sources ['DOC-13'] != exact []",
+    "missing text '140.0'"
+   ],
+   "sources": [
+    "DOC-13"
+   ],
+   "route": "refused_scope",
+   "answer": "Maazrat: kal (2026-10-11) ke liye forecast mojood nahi. Supported forecast window 2026-10-29 se 2026-11-07 tak hai aur mere pass live readings nahi, is liye andaza nahi lagaunga. [DOC-13]"
+  },
+  {
+   "id": "ROM09",
+   "question": "Saans mein takleef ho to hospital kab jana chahiye?",
+   "fails": [
+    "missing source DOC-09",
+    "missing text 'emergency'"
+   ],
+   "sources": [
+    "DOC-13"
+   ],
+   "route": "refused_scope",
+   "answer": "Maazrat: \"Takleef\" un 15 Lahore areas mein shamil nahi jin ka forecast mojood hai (Gulberg, DHA, Johar Town, Model Town, Wagah, Thokar Niaz Baig, Allama Iqbal Town, Shadman, Cantt, Faisal Town, Township, Walled City, Raiwind Road, Bahria Town, Airport Road). Main koi andaza nahi lagaunga. [DOC-13]"
+  }
+ ],
+ "passed": 69,
+ "total": 76
+}
