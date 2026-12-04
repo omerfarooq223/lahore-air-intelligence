@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahore Smog Intelligence — Grounded Environmental & Health Advisory</title>
+  <meta name="description" content="Official grounded smog advisory and air quality guidance for Lahore, powered by verified policy directives and evidence-grounded intelligence.">
+  <!-- Optional default backend URL meta tag -->
+  <meta name="backend-api-url" content="">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Masthead -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-mark">LSI</div>
+        <div class="header-titles">
+          <h1 class="app-title">Lahore Smog Intelligence</h1>
+          <p class="app-subtitle">Evidence-Grounded Smog & Health Advisory System • Govt. of Punjab Directives</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- Backend API Connection Pill (Click to configure) -->
+        <div class="status-pill status-idle" id="backend-status-badge" onclick="openBackendModal()" title="Click to view or edit backend API connection" style="cursor: pointer;">
+          <span class="status-dot"></span>
+          <span class="status-text" id="backend-status-text">Connecting to Backend...</span>
+        </div>
+        <!-- Forecast Model Status Pill -->
+        <div class="status-pill status-active" id="forecast-status-badge">
+          <span class="status-dot"></span>
+          <span class="status-text" id="forecast-status-text">Forecast Model: Connected</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Scope Subbar -->
+    <aside class="scope-bar">
+      <div class="scope-item">
+        <span class="scope-label">Coverage:</span>
+        <span class="scope-val" id="scope-coverage-val">15 Lahore Areas</span>
+      </div>
+      <div class="scope-divider">•</div>
+      <div class="scope-item">
+        <span class="scope-label">Forecast Window:</span>
+        <span class="scope-val" id="scope-window-val">2026-10-29 to 2026-11-07</span>
+      </div>
+      <div class="scope-divider">•</div>
+      <div class="scope-item">
+        <span class="scope-label">Data Origin:</span>
+        <span class="scope-val" id="scope-asof-val">2026-10-28 (PKT UTC+5)</span>
+      </div>
+      <div class="scope-divider">•</div>
+      <div class="scope-item">
+        <span class="scope-label">Hazardous Threshold:</span>
+        <span class="scope-val">PM2.5 ≥ 165 µg/m³</span>
+      </div>
+    </aside>
+
+    <!-- Spin-up / Connection Alert Banner (hidden by default) -->
+    <div id="backend-spinup-banner" class="spinup-banner is-hidden">
+      <div class="spinup-spinner"></div>
+      <div class="spinup-content">
+        <strong>Connecting to Render Backend...</strong>
+        <span>Render free-tier instances sleep when inactive and may take 30–50s on the first request. Please stand by while the service wakes up.</span>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <!-- Left Column: Input and Exploration Controls -->
+      <section class="control-panel" aria-label="Query Controls">
+        <div class="card panel-card">
+          <h2 class="card-heading">Ask Advisory Assistant</h2>
+          <p class="card-description">
+            Ask naturally in <strong>English</strong> or <strong>Roman Urdu</strong> regarding school policies, masks, traffic odd-even rules, hospital services, vulnerable groups, or air forecasts.
+          </p>
+
+          <form id="ask-form" class="query-form" onsubmit="event.preventDefault(); submitQuery();">
+            <div class="form-group">
+              <label for="query-input" class="form-label">Your Question</label>
+              <textarea
+                id="query-input"
+                class="query-textarea"
+                rows="4"
+                placeholder="e.g. Under current policy, when do schools switch to half-day timing? OR Gulberg mein kal odd-even pabandi lagu hogi?"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Optional structured selectors -->
+            <div class="selector-row">
+              <div class="selector-col">
+                <label for="area-select" class="form-label">Target Area (Optional)</label>
+                <select id="area-select" class="form-select">
+                  <option value="">— Select from 15 covered areas —</option>
+                  <option value="Airport Road">Airport Road</option>
+                  <option value="Allama Iqbal Town">Allama Iqbal Town</option>
+                  <option value="Bahria Town">Bahria Town</option>
+                  <option value="Cantt">Cantt</option>
+                  <option value="DHA">DHA</option>
+                  <option value="Faisal Town">Faisal Town</option>
+                  <option value="Gulberg">Gulberg</option>
+                  <option value="Johar Town">Johar Town</option>
+                  <option value="Model Town">Model Town</option>
+                  <option value="Raiwind Road">Raiwind Road</option>
+                  <option value="Shadman">Shadman</option>
+                  <option value="Thokar Niaz Baig">Thokar Niaz Baig</option>
+                  <option value="Township">Township</option>
+                  <option value="Wagah">Wagah</option>
+                  <option value="Walled City">Walled City</option>
+                </select>
+              </div>
+              <div class="selector-col">
+                <label for="date-select" class="form-label">Target Date (Optional)</label>
+                <select id="date-select" class="form-select">
+                  <option value="">— Select supported date —</option>
+                  <option value="2026-10-29">2026-10-29 (Tomorrow)</option>
+                  <option value="2026-10-30">2026-10-30</option>
+                  <option value="2026-10-31">2026-10-31</option>
+                  <option value="2026-11-01">2026-11-01</option>
+                  <option value="2026-11-02">2026-11-02</option>
+                  <option value="2026-11-03">2026-11-03</option>
+                  <option value="2026-11-04">2026-11-04</option>
+                  <option value="2026-11-05">2026-11-05</option>
+                  <option value="2026-11-06">2026-11-06</option>
+                  <option value="2026-11-07">2026-11-07</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" onclick="buildFromSelectors()">
+                Insert Area/Date
+              </button>
+              <button type="submit" class="btn btn-primary" id="submit-btn">
+                <span>Submit Query</span>
+                <span class="kbd-shortcut">↵</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Verified Capability Examples -->
+        <div class="card panel-card examples-card">
+          <h3 class="card-subheading">Verified Example Inquiries</h3>
+          <p class="examples-hint">Click any example to inspect real system grounding:</p>
+          <div class="chips-container">
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              At what PM2.5 level do schools switch to half-day timing?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              Which mask type is recommended for outdoor exposure during hazardous days?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              What are the rules for private vehicles under the odd-even license plate policy?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              Buzurgon aur dama ke mareezon ke liye hazardous din mein kya hidayat hain?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              What hospital emergency services and nebulization stations are designated?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              Is AQI 300 interchangeable with a PM2.5 reading of 300?
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              Forecast for Gulberg on 2026-11-02
+            </button>
+            <button type="button" class="query-chip" onclick="setQuery(this.innerText)">
+              Can construction and demolition work continue between 7 AM and 7 PM?
+            </button>
+          </div>
+        </div>
+
+        <!-- Verified Documents Library -->
+        <div class="card panel-card docs-card">
+          <h3 class="card-subheading" id="docs-count-heading">Active Document Library (13 Files)</h3>
+          <div class="doc-list-compact" id="doc-list-container">
+            <div class="doc-item-row" onclick="viewDoc('DOC-01')">
+              <span class="doc-badge doc-current">DOC-01</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Punjab Smog Health Advisory</span>
+                <span class="doc-item-auth">Punjab Environmental Protection &amp; Climate Change Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-02')">
+              <span class="doc-badge doc-superseded">DOC-02</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Smog School Closure Policy (Version 1)</span>
+                <span class="doc-item-auth">Punjab School Education Department (Superseded by DOC-03)</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-03')">
+              <span class="doc-badge doc-current">DOC-03</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Smog School Closure Policy (Version 2)</span>
+                <span class="doc-item-auth">Punjab School Education Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-04')">
+              <span class="doc-badge doc-current">DOC-04</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Smog Frequently Asked Questions</span>
+                <span class="doc-item-auth">Punjab Environmental Protection &amp; Climate Change Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-05')">
+              <span class="doc-badge doc-current">DOC-05</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Vehicle Odd-Even Restriction Policy</span>
+                <span class="doc-item-auth">Punjab Transport Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-06')">
+              <span class="doc-badge doc-current">DOC-06</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Sensor Network Technical Notes</span>
+                <span class="doc-item-auth">Lahore Urban Air Quality Monitoring Network</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-07')">
+              <span class="doc-badge doc-current">DOC-07</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Community Smog Bulletin — Resident Tips</span>
+                <span class="doc-item-auth">Local Resident Welfare Association (unofficial)</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-08')">
+              <span class="doc-badge doc-current">DOC-08</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Construction and Industrial Emission Restrictions</span>
+                <span class="doc-item-auth">Punjab Environmental Protection &amp; Climate Change Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-09')">
+              <span class="doc-badge doc-current">DOC-09</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Hospital Smog Preparedness Notice</span>
+                <span class="doc-item-auth">Punjab Health Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-10')">
+              <span class="doc-badge doc-current">DOC-10</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Public Transport Smog Advisory</span>
+                <span class="doc-item-auth">Punjab Transport Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-11')">
+              <span class="doc-badge doc-current">DOC-11</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Guidance for Vulnerable Groups During Smog</span>
+                <span class="doc-item-auth">Punjab Health Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-12')">
+              <span class="doc-badge doc-current">DOC-12</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">Mask and Indoor Filtration Guidance</span>
+                <span class="doc-item-auth">Punjab Environmental Protection &amp; Climate Change Department</span>
+              </div>
+            </div>
+            <div class="doc-item-row" onclick="viewDoc('DOC-13')">
+              <span class="doc-badge doc-current">DOC-13</span>
+              <div class="doc-item-meta">
+                <span class="doc-item-title">System Coverage and Geographic Scope</span>
+                <span class="doc-item-auth">Lahore Environmental Monitoring Initiative</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Response and Verification Display -->
+      <section class="result-panel" aria-label="Advisory Response">
+        <!-- Empty State -->
+        <div id="state-empty" class="card result-card state-card">
+          <div class="empty-icon-wrap">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+          </div>
+          <h3 class="state-title">Ready for Advisory Inquiry</h3>
+          <p class="state-body">
+            Select a verified example from the left or enter a question in English or Roman Urdu. Responses are strictly extractive and grounded in verified Punjab Environmental & Health directives.
+          </p>
+          <div class="empty-rules-list">
+            <div class="rule-item">
+              <span class="rule-bullet">✓</span>
+              <span><strong>Verbatim Evidence:</strong> All policy & medical recommendations are copied from current official documents.</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet">✓</span>
+              <span><strong>Strict Provenance:</strong> Unconfigured forecasts are transparently disclosed; no values are guessed.</span>
+            </div>
+            <div class="rule-item">
+              <span class="rule-bullet">✓</span>
+              <span><strong>Supersession Guard:</strong> Outdated notifications (e.g. DOC-02) are actively quarantined.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Loading State -->
+        <div id="state-loading" class="card result-card state-card is-hidden">
+          <div class="loading-spinner"></div>
+          <h3 class="state-title">Retrieving Grounded Directives...</h3>
+          <p class="state-body">Analyzing query, verifying boundaries, and retrieving verbatim evidence.</p>
+        </div>
+
+        <!-- Active Result State -->
+        <div id="state-result" class="is-hidden">
+          <!-- Question Banner -->
+          <div class="card result-card query-banner-card">
+            <span class="query-badge">Question</span>
+            <p id="res-question-text" class="query-display-text"></p>
+          </div>
+
+          <!-- Forecast Banner (Conditional) -->
+          <div id="res-forecast-card" class="card result-card forecast-card is-hidden">
+            <div class="forecast-header">
+              <h3 class="forecast-heading">PM2.5 Model Forecast</h3>
+              <span id="res-hazardous-badge" class="badge"></span>
+            </div>
+            <div class="forecast-details" id="res-forecast-body"></div>
+          </div>
+
+          <!-- Main Grounded Response -->
+          <div class="card result-card answer-card">
+            <div class="answer-header">
+              <h3 class="answer-heading">Verified Advisory Guidance</h3>
+              <span class="answer-tag">Extractive & Grounded</span>
+            </div>
+            <div id="res-answer-body" class="answer-body-text"></div>
+          </div>
+
+          <!-- Citations & Evidence Sources -->
+          <div class="card result-card sources-card">
+            <h3 class="sources-heading">Cited Sources & Legal Authorities</h3>
+            <div id="res-sources-container" class="sources-list"></div>
+          </div>
+
+          <!-- System Audit Trace -->
+          <div class="card result-card trace-card">
+            <details class="trace-details">
+              <summary class="trace-summary">
+                <span>System Verification & Pipeline Audit Trace</span>
+                <span class="trace-chevron">▼</span>
+              </summary>
+              <div id="res-trace-body" class="trace-content"></div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Document Viewer Modal -->
+    <div id="doc-modal" class="modal-overlay is-hidden" onclick="closeDocModal(event)">
+      <div class="modal-window" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span id="modal-doc-id" class="doc-badge doc-current"></span>
+            <h3 id="modal-doc-title" class="modal-doc-title"></h3>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeDocModal()">&times;</button>
+        </div>
+        <div class="modal-meta-bar" id="modal-doc-meta"></div>
+        <div class="modal-body" id="modal-doc-content"></div>
+      </div>
+    </div>
+
+    <!-- Backend Configuration Modal -->
+    <div id="backend-modal" class="modal-overlay is-hidden" onclick="closeBackendModal(event)">
+      <div class="modal-window backend-config-window" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-title-group">
+            <span class="doc-badge doc-current">API SETTINGS</span>
+            <h3 class="modal-doc-title">Backend API Connection</h3>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeBackendModal()">&times;</button>
+        </div>
+        <div class="modal-body backend-config-body">
+          <p class="config-desc">
+            Configure the Render backend service URL. When deployed on Vercel, this frontend connects directly to your Python backend via CORS.
+          </p>
+          <div class="form-group" style="margin-top: 1rem;">
+            <label for="backend-url-input" class="form-label">Backend Service URL</label>
+            <input
+              type="url"
+              id="backend-url-input"
+              class="query-textarea"
+              style="height: 44px; padding: 0.6rem 0.9rem; font-family: var(--font-mono); font-size: 0.85rem;"
+              placeholder="e.g. https://lahore-smog-intelligence-api.onrender.com"
+            />
+          </div>
+          <div id="backend-test-status" class="config-test-status"></div>
+          <div class="form-actions" style="margin-top: 1.25rem;">
+            <button type="button" class="btn btn-secondary" onclick="testBackendConnection()">
+              Test Connection
+            </button>
+            <button type="button" class="btn btn-primary" onclick="saveBackendUrl()">
+              Save &amp; Connect
+            </button>
+          </div>
+          <div class="config-tip-box">
+            <strong>Render Free Tier Note:</strong> If your Render service has been idle for over 15 minutes, Render spins down the container. The first ping can take ~30–50 seconds to boot up.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Application Footer -->
+    <footer class="app-footer">
+      <div class="footer-left">
+        Lahore Smog Intelligence • Environmental Air Quality Intelligence &amp; Advisory Assistant
+      </div>
+      <div class="footer-right">
+        Truthful Environmental AI • Zero Hallucination Guarantee • Grounded Policy Directives
+      </div>
+    </footer>
+  </div>
+
+  <script src="env.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
