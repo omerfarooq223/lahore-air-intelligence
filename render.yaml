@@ -1,0 +1,21 @@
+# Render Blueprint Specification
+# Deploys the Lahore Smog Intelligence Backend API as a Python Web Service.
+# Reference: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: lahore-smog-intelligence-api
+    runtime: python
+    plan: free
+    region: oregon
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -w 2 -b 0.0.0.0:$PORT frontend.app:app
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: LAHORE_FORECAST_FN
+        value: forecast:forecast
+      - key: RAG_AS_OF_DATE
+        value: 2026-10-28

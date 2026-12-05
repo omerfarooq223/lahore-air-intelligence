@@ -1,0 +1,9 @@
+{
+  "name": "lahore-air-intelligence-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lahore Smog Intelligence — Static Frontend Interface",
+  "scripts": {
+    "build": "node inject_env.js"
+  }
+}

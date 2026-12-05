@@ -1,0 +1,14 @@
+# Web Application & API Server
+Flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.2.0
+
+# Machine Learning & Forecasting Pipeline
+numpy>=2.0.0
+scipy>=1.14.0
+scikit-learn>=1.5.0
+lightgbm>=4.3.0
+joblib>=1.4.0
+cloudpickle>=3.0.0
+narwhals>=1.0.0
+threadpoolctl>=3.5.0
